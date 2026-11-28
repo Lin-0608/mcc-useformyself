@@ -1,0 +1,24 @@
+NOTICE
+======
+
+This distribution bundles MaaCrossCoreX, a modified build of MFAAvalonia
+(the MaaFramework UI shell), corresponding to tag shell-v0.1.232-mccx.4
+(commit 707b9140668a9405f487e21e260ddc40e6a105ac; this build tag was created
+locally and had not yet been pushed to the shell repository at build time).
+Core assembly: libs/MFAAvalonia.Core.dll
+SHA256: 07BB02052A4F55811C9445DAF5B14CF3B82EFBD77048C96183CC4CBFF9AC85D4
+Shell source: https://github.com/GJQ1024/MaaCrossCoreX-Shell
+Based on upstream MFAAvalonia (GPL-3.0): https://github.com/SweetSmellFox/MFAAvalonia
+
+This project's own source: https://github.com/GJQ1024/MaaCrossCoreX
+
+The bundled shell is licensed under the GNU General Public License v3.0
+(see LICENSE). Accordingly, this entire distribution is distributed under
+the terms of the GNU General Public License v3.0.
+
+MaaFramework (the native runtime under runtimes/) is licensed under the
+GNU Lesser General Public License v3.0; its source is available at
+https://github.com/MaaXYZ/MaaFramework .
+
+Third-party components (Python, numpy, etc.) retain their own licenses;
+see their respective metadata under python/Lib/site-packages/*/licenses/.

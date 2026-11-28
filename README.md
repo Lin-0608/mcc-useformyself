@@ -63,40 +63,45 @@
 ## 2. 目录结构
 
 ```
-app/                                    ← 覆盖到 MaaCrossCoreX v1.0.5 解压目录（即 maa-cross/）即可
-├── interface.json                      周常组新增任务 + 选项（已含全部原有内容）
-├── agent/
-│   ├── main.py                         只多了 2 行：import + 注册 rehearsal_run
-│   └── rehearsal/                      新增包
-│       ├── engine.py                   状态机（识别 → 点击/按住滑动 → 等下一屏 → 循环/停止）
-│       ├── layout.json                 生成物：点击点 / 拖拽落点 / ROI / 阈值 / 超时
-│       ├── __init__.py
-│       └── README.md
-├── resource/
-│   ├── pipeline/rehearsal/实战预演.json  入口节点 + 模板识别探针
-│   └── image/实战预演/*.png              23 个识别模板（720p）
-└── backup/                             回滚包：改动前的 interface.json / main.py / UI 任务缓存
+maa-cross/                        ← 工程的功能实现本体（可直接覆盖到 MaaCrossCoreX v1.0.5 解压目录）
+├── interface.json                任务列表（周常组新增「实战预演」+ 运行参数选项）
+├── appsettings.json
+├── README.md                     原项目说明（MaaCrossCoreX）
+├── LICENSE / NOTICE / THIRD-PARTY-NOTICES.txt
+├── docs/                         原项目文档图
+├── default/                      默认方案
+├── config/                       功能默认配置（arena_settings / chip_target / job-schedules /
+│                                 maa_option / orders_source.example / purchase_whitelist）
+├── agent/                        Agent 侧全部逻辑（原有各任务 + 本次新增的 rehearsal 包）
+│   ├── main.py                   只多了 2 行：import + 注册 rehearsal_run
+│   ├── rehearsal/                ★ 新增：实战预演状态机 + layout.json + 说明
+│   └── ...                       原项目其余模块
+└── resource/                     识别资源
+    ├── pipeline/                 原有各任务 pipeline + ★新增 rehearsal/实战预演.json
+    ├── image/                    原有模板 + ★新增 实战预演/（23 个 720p 模板）
+    ├── model/ocr/                OCR 模型
+    ├── base/  bilibili/          资源变体
 
-dev/                                    ← 开发工作区（实战预演开发）
-├── README.md                           ★ 详细开发记录：需求逐条对照、坐标表、实测分数、排查过程、回滚
-├── tools/                              素材生成 + 自检工具（见下）
-└── out/                                精选预览图（全流程示意、目标阵型落点、随机词条页 ROI）
+dev/                              ← 实战预演开发工作区（实战预演开发）
+├── README.md                     ★ 详细开发记录：需求逐条对照、坐标表、实测分数、排查过程、回滚
+├── tools/                        素材生成 + 自检工具（见第 4 节）
+└── out/                          精选预览图（全流程示意、目标阵型落点、随机词条页 ROI）
 
-pictures/                               三张新增素材（01 空画布、02 目标阵型、随机词条页实例）
+pictures/                         三张新增素材（01 空画布、02 目标阵型、随机词条页实例）
+
 ```
 
----
+> **不含**原 Release 的运行时/分发件：`python/`（便携 Python）、`libs/`（.NET/Avalonia 与
+> MaaFramework 绑定）、`deps/`（离线 wheel）、根目录的 DLL/EXE、`debug/`、`logs/`，
+> 以及本机状态 `config/instances/`、`config/device_identity.json`、`config/config.json`。
+> 这些从官方 Release 解压即可，本仓库只放「功能实现」的部分。
 
 ## 3. 如何应用
 
-1. 下载 [MaaCrossCoreX v1.0.5 Release](https://github.com/GJQ1024/MaaCrossCoreX/releases) 并解压；
-2. 把本仓库 `app/` 下的内容**按同名路径覆盖**到解压目录（`app/interface.json` → `解压目录/interface.json`，
-   `app/agent/rehearsal/` → `解压目录/agent/rehearsal/`，依此类推）；
-3. 如果界面里看不到新任务：关闭程序 → 删掉 `config/instances/default.json`（或用 `app/backup/default.json.orig`
-   对照）再打开；也可以直接用本仓库的 `app/interface.json` 覆盖后重启；
-4. 资源类型 / 控制器照旧选（官服 + ADB 默认方式），勾选「实战预演」→ 开始任务。
-
----
+1. 下载 [MaaCrossCoreX v1.0.5 Release](https://github.com/GJQ1024/MaaCrossCoreX/releases) 并解压到任意目录；
+2. 用本仓库 `maa-cross/` 下的同名路径覆盖过去（`interface.json`、`agent/`、`resource/`、`config/` 等）；
+3. 若界面里看不到新任务：关闭程序后删掉 `config/instances/default.json`（本机任务缓存）再打开；
+4. 资源类型/控制器照旧选（官服 + ADB 默认方式），勾选「实战预演」→ 开始任务。
 
 ## 4. 开发与自检
 
