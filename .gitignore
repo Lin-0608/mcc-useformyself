@@ -1,4 +1,4 @@
-# 运行时/分发件（体积大，且属于上游 Release）
+# 运行时/分发件（体积大，属于上游 Release，不进仓库）
 python/
 libs/
 deps/
@@ -13,9 +13,12 @@ MaaCrossCoreX*
 __pycache__/
 *.pyc
 
-# 本机配置（含设备地址/路径）
-config/
-default/
+# 本机状态配置（含设备地址/路径/账号缓存，不进仓库）
+maa-cross/config/instances/
+maa-cross/config/device_identity.json
+maa-cross/config/config.json
+maa-cross/config/task_memory/
+maa-cross/config/resource_stats/
 
 # 临时/中间产物
 _bench/

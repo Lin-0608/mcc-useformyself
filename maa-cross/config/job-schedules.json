@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "jobs": [
+    {
+      "instanceId": "default",
+      "name": "\u542F\u52A8\u6E38\u620F",
+      "entry": "\u542F\u52A8_\u8D44\u6E90\u524D",
+      "hintId": "",
+      "enabled": true,
+      "nextRunAt": "2026-11-29T01:34:11.5462954+08:00",
+      "source": "static",
+      "successMinutes": 240,
+      "failMinutes": 30,
+      "lastRunAt": "2026-11-28T21:34:11.5462954+08:00",
+      "lastResult": "success",
+      "lastDispatchAt": "2026-11-28T21:33:59.9336052+08:00",
+      "observedMinutes": [],
+      "lastBuildStartAt": null,
+      "observedSwapToRedMinutes": [],
+      "lastSwapAt": null
+    },
+    {
+      "instanceId": "default",
+      "name": "\u57FA\u5EFA",
+      "entry": "\u57FA\u5EFA",
+      "hintId": "",
+      "enabled": false,
+      "nextRunAt": "2026-11-23T21:41:58.6491844+08:00",
+      "source": "static",
+      "successMinutes": 240,
+      "failMinutes": 30,
+      "lastRunAt": null,
+      "lastResult": "",
+      "lastDispatchAt": null,
+      "observedMinutes": [],
+      "lastBuildStartAt": null,
+      "observedSwapToRedMinutes": [],
+      "lastSwapAt": null
+    }
+  ]
+}
