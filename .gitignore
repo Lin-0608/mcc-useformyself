@@ -1,0 +1,22 @@
+# 运行时/分发件（体积大，且属于上游 Release）
+python/
+libs/
+deps/
+debug/
+logs/
+*.dll
+*.exe
+*.so
+*.dylib
+*.pdb
+MaaCrossCoreX*
+__pycache__/
+*.pyc
+
+# 本机配置（含设备地址/路径）
+config/
+default/
+
+# 临时/中间产物
+_bench/
+*.tmp

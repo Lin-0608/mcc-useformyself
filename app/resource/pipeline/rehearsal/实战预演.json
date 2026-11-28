@@ -1,0 +1,29 @@
+{
+    "实战预演": {
+        "recognition": "DirectHit",
+        "action": "Custom",
+        "custom_action": "rehearsal_run",
+        "custom_action_param": {
+            "max_rounds": 0,
+            "battle_timeout": 240,
+            "threshold": 0.78,
+            "page_threshold": 0.8
+        },
+        "next_doc": "实战预演（周常）：主界面「出击」→ 活动探索 → 把「实战预演」卡片按住滑到居中 → 能力测验 → 每轮「常规测试 → 关卡加成 → 编队规划 5 次按住滑动上阵 → 开战 → 结算 → 放弃 → 回到能力测验」循环，直到 UI 停止信号（tasker.stopping / running=False，见 agent/stop_guard.py）。识别、点击、拖拽的坐标与模板见 agent/rehearsal/layout.json 与 resource/image/实战预演/（1920x1080 ×2/3 适配 720p）。"
+    },
+    "实战预演_模板识别": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "实战预演/01_出击.png"
+        ],
+        "roi": [
+            0,
+            0,
+            1280,
+            720
+        ],
+        "threshold": 0.8,
+        "action": "DoNothing",
+        "next_doc": "仅供 rehearsal_run 通过 pipeline_override 复用的模板识别探针（同一写法见 通用_OCR探针）；业务节点不引用，模板路径与阈值每次调用时覆盖。"
+    }
+}
