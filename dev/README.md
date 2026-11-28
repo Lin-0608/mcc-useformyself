@@ -162,6 +162,10 @@ UI 上点「停止」在 MaaFramework 里体现为 `tasker.stop()` → `tasker.s
 | `make_rollback.py` | 生成回滚包 `maa-cross/backup/*.orig`（去掉本次全部改动后的原始版本） | 同上 |
 | `simulate_game.py` | **离线整流程联调**（`--random-bonus` 把关卡加成页换成随机词条实例、`--shift-cards` 平移角色列表）：把父截屏当游戏画面，用一个「假 Context」复现 TemplateMatch，点击必须落在控件包围盒内、拖拽必须落到标号格内，跑 1~N 轮并检查循环与停止信号 | `... simulate_game.py --rounds 2`、`--rounds 0 --stop-after 25`、`--rounds 1 --sharp 0` |
 
+> 依赖 1920×1080 原始截图的那几个脚本（`make_assets` / `analyze` / `simulate_game` / `flow_overview` /
+> `bench_recognition`）会先检查 `pictures/实战预演/`、`pictures/实战预演的识别与点击/` 是否存在（`tools/_datasets.py`）：
+> 发布包里没有这两份大素材（约 46MB），缺失时会打印该有的路径并退出，不会抛 Traceback。
+
 最近一次结果（全部 PASS）：
 
 ```

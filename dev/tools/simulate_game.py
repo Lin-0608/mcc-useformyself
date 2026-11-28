@@ -36,6 +36,7 @@ sys.path.insert(0, str(TOOLS))
 from analyze import ncc_match  # noqa: E402  复用离线 NCC
 
 import rehearsal.engine as engine  # noqa: E402
+from _datasets import require_screens, require_screens_and_children  # noqa: E402
 
 PARENT = ROOT / "pictures" / "实战预演"
 TPL_DIR = ROOT / "maa-cross" / "resource" / "image" / "实战预演"
@@ -357,6 +358,7 @@ class FakeContext:
 
 # ------------------------------------------------------------------- 跑测试
 def main() -> int:
+    require_screens()
     ap = argparse.ArgumentParser()
     ap.add_argument("--rounds", type=int, default=2, help="max_rounds 参数；0=不限")
     ap.add_argument("--stop-after", type=int, default=0, help="执行多少步后模拟 UI 停止")

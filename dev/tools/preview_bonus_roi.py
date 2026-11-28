@@ -18,6 +18,11 @@ OUT = ROOT / "实战预演开发" / "out" / "roi_bonus_page.png"
 
 
 def main() -> int:
+    if not SRC.is_file():
+        print("缺少随机词条示例截图：", SRC)
+        print("发布包里带着 pictures/MuMu-20261128-213539-904.png；若已删除，把任意一张")
+        print("「关卡加成」页截图按这个文件名放回 pictures/ 即可。")
+        return 2
     im = Image.open(SRC).convert("RGB")
     d = ImageDraw.Draw(im, "RGBA")
     # 三张随机词条卡：整块区域标红叉，表示「不参与识别」

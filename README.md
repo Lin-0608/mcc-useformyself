@@ -117,9 +117,10 @@ pictures/                         三张新增素材（01 空画布、02 目标�
 | `bench_recognition.py` | 用真 MaaFramework + 纯 Python 假控制器量识别耗时 |
 | `analyze.py` / `flow_overview.py` / `preview_bonus_roi.py` / `make_rollback.py` | 素材反查、流程示意、ROI 预览、回滚包生成 |
 
-> `make_assets.py` 需要原始素材目录 `pictures/实战预演/`（1920×1080 父截屏）与
-> `pictures/实战预演的识别与点击/`（子模板）。这两个目录体积大（约 46MB），没有放进仓库，
-> 需要重新生成素材时把原素材按同名路径放回即可；仓库里已包含生成好的模板，日常不需要重跑。
+> `make_assets.py` / `analyze.py` / `simulate_game.py` / `flow_overview.py` / `bench_recognition.py`
+> 需要原始素材目录 `pictures/实战预演/`（1920×1080 父截屏）与 `pictures/实战预演的识别与点击/`（子模板）。
+> 这两个目录体积大（约 46MB），没有放进仓库，需要时按同名路径放回即可（见 `pictures/README.md`）；
+> 缺这两个目录时这些脚本会**给出提示并退出**，不会抛 Traceback。仓库里已包含生成好的 720p 模板，日常不需要重跑。
 
 ---
 

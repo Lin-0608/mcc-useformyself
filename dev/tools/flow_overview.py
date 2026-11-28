@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
+from _datasets import require_screens, require_screens_and_children  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 PARENT = ROOT / "pictures" / "实战预演"
@@ -93,6 +94,7 @@ def center_marks(d):
 
 
 def main() -> int:
+    require_screens()
     steps = [
         ("①", "01", "识别主界面 → 点「出击」", lambda d: mark_click(d, "01_出击", "出击")),
         ("②", "02", "点「活动探索」页签", lambda d: mark_click(d, "02_活动探索", "活动探索")),

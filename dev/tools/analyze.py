@@ -15,6 +15,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image
+from _datasets import require_screens, require_screens_and_children  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 PARENT_DIR = ROOT / "pictures" / "实战预演"
@@ -67,6 +68,7 @@ def ncc_match(image: np.ndarray, template: np.ndarray) -> tuple[int, int, float]
 
 
 def main() -> int:
+    require_screens_and_children()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     parents = sorted(p for p in PARENT_DIR.glob("[0-9][0-9].png"))
     children = sorted(p for p in CHILD_DIR.glob("*.png"))

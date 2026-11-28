@@ -29,6 +29,7 @@ os.chdir(PROJECT)  # MaaFramework 按 cwd 找 bin/*.dll
 from maa.controller import CustomController  # noqa: E402
 from maa.resource import Resource  # noqa: E402
 from maa.tasker import Tasker  # noqa: E402
+from _datasets import require_screens, require_screens_and_children  # noqa: E402
 
 LAYOUT = json.loads((PROJECT / "agent" / "rehearsal" / "layout.json").read_text("utf-8"))
 PROBE = "实战预演_模板识别"
@@ -92,6 +93,7 @@ def load_frame(screen: str) -> np.ndarray:
 
 
 def main() -> int:
+    require_screens()
     screen = sys.argv[1] if len(sys.argv) > 1 else "15"
     tpl = sys.argv[2] if len(sys.argv) > 2 else "15_进度结算"
     threshold = float(LAYOUT["thresholds"].get(tpl, 0.78))

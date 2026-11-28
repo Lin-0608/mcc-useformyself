@@ -24,6 +24,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
+from _datasets import require_screens, require_screens_and_children  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 PARENT = ROOT / "pictures" / "实战预演"           # 1920x1080 父截屏
@@ -137,6 +138,7 @@ def verify_formation_grid(img01: Image.Image, img02: Image.Image) -> None:
 
 
 def main() -> int:
+    require_screens_and_children()
     TPL_DIR.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
     layout: dict = {"source": "实战预演开发/tools/make_assets.py", "scale": SCALE}
