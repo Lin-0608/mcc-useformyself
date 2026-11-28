@@ -98,12 +98,19 @@ pictures/                         三张新增素材（01 空画布、02 目标�
 > 以及本机状态 `config/instances/`、`config/device_identity.json`、`config/config.json`。
 > 这些从官方 Release 解压即可，本仓库只放「功能实现」的部分。
 
-## 3. 如何应用
+## 3. 如何获取
 
-1. 下载 [MaaCrossCoreX v1.0.5 Release](https://github.com/GJQ1024/MaaCrossCoreX/releases) 并解压到任意目录；
-2. 用本仓库 `maa-cross/` 下的同名路径覆盖过去（`interface.json`、`agent/`、`resource/`、`config/` 等）；
-3. 若界面里看不到新任务：关闭程序后删掉 `config/instances/default.json`（本机任务缓存）再打开；
-4. 资源类型/控制器照旧选（官服 + ADB 默认方式），勾选「实战预演」→ 开始任务。
+**方式一（推荐，解压即用）**：到 [Releases](../../releases) 下载 `mcc-win-x64.zip` —— 这是**完整可运行包**
+（含便携 `python/`、`libs/`、`runtimes/`、`deps/`、原生 DLL/EXE 与全部资源），解压后直接运行
+`MaaCrossCoreX.exe`，资源类型选「官服」、控制器选「ADB 默认方式」，勾选「实战预演」即可。
+附同名 `.sha256` 校验。
+
+**方式二（覆盖到已有安装）**：下载 [MaaCrossCoreX v1.0.5](https://github.com/GJQ1024/MaaCrossCoreX/releases)
+解压，再用本仓库 `maa-cross/` 下的同名路径覆盖过去（`interface.json`、`agent/`、`resource/`、`config/` 等）。
+
+两种方式都注意：
+- 若界面里看不到「实战预演」：关闭程序后删掉 `config/instances/default.json`（本机任务缓存）再打开；
+- `config/instances/`、`config/device_identity.json`、`config/config.json` 是本机状态，换机器/换设备时让它自动重建即可。
 
 ## 4. 开发与自检
 
@@ -118,6 +125,7 @@ pictures/                         三张新增素材（01 空画布、02 目标�
 | `check_resource.py` | 用真 MaaFramework 加载 `resource/`，确认节点与模板齐全 |
 | `bench_recognition.py` | 用真 MaaFramework + 纯 Python 假控制器量识别耗时 |
 | `analyze.py` / `flow_overview.py` / `preview_bonus_roi.py` / `make_rollback.py` | 素材反查、流程示意、ROI 预览、回滚包生成 |
+| `make_release_package.py` | 打「完整可运行包」（含运行时，排除调试产物/本机状态），即 Release 里 `mcc-win-x64.zip` 的来源 |
 
 > `make_assets.py` / `analyze.py` / `simulate_game.py` / `flow_overview.py` / `bench_recognition.py`
 > 需要原始素材目录 `pictures/实战预演/`（1920×1080 父截屏）与 `pictures/实战预演的识别与点击/`（子模板）。

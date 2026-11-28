@@ -159,6 +159,7 @@ UI 上点「停止」在 MaaFramework 里体现为 `tasker.stop()` → `tasker.s
 | `preview_bonus_roi.py` | 生成 `out/roi_bonus_page.png`：在随机词条页上标出「被排除的三张卡」和「只认的确定按钮 ROI」 | 同上 |
 | `bench_recognition.py` | 用真 MaaFramework + 纯 Python 假控制器（CustomController，不连设备）量模板识别耗时与匹配分 | `... bench_recognition.py 15 15_进度结算` |
 | `test_locator.py` | 角色卡定位搜索策略的单元测试（首屏命中 / 回顶下翻找到 / 整表没有返回 None） | 同上 |
+| `make_release_package.py` | 打完整可运行包（含 `python/`、`libs/`、`runtimes/`、`deps/`，排除 `debug/`、`logs/`、`screenshots/` 与本机状态），产物即 Release 资产 |
 | `make_rollback.py` | 生成回滚包 `maa-cross/backup/*.orig`（去掉本次全部改动后的原始版本） | 同上 |
 | `simulate_game.py` | **离线整流程联调**（`--random-bonus` 把关卡加成页换成随机词条实例、`--shift-cards` 平移角色列表）：把父截屏当游戏画面，用一个「假 Context」复现 TemplateMatch，点击必须落在控件包围盒内、拖拽必须落到标号格内，跑 1~N 轮并检查循环与停止信号 | `... simulate_game.py --rounds 2`、`--rounds 0 --stop-after 25`、`--rounds 1 --sharp 0` |
 
